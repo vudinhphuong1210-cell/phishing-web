@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+html/
+data/html/
+venv/
+.venv/
+*.zip
+*.log
+.DS_Store
