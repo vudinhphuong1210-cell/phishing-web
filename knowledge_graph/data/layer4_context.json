@@ -1,0 +1,16 @@
+[
+  {
+    "id": "event_1111_sale",
+    "name": "Ngày mua sắm 11.11",
+    "date_range": ["2024-11-05", "2024-11-15"],
+    "affected_sectors": ["e-commerce", "banking", "e-wallet"],
+    "description": "Mùa mua sắm lớn nhất năm, thường xuyên xuất hiện các trang giả mạo voucher và trúng thưởng."
+  },
+  {
+    "id": "event_tet_holiday",
+    "name": "Tết Nguyên Đán",
+    "date_range": ["2025-01-15", "2025-02-05"],
+    "affected_sectors": ["banking", "e-wallet"],
+    "description": "Mùa lì xì và chuyển tiền, tội phạm thường giả mạo thông báo lì xì hoặc khóa tài khoản ngân hàng."
+  }
+]

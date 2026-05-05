@@ -11,6 +11,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from tqdm import tqdm
 
+import concurrent.futures
 from openai import OpenAI
 from anthropic import Anthropic
 from google import genai
@@ -19,12 +20,7 @@ from google.genai import types
 API_TIMEOUT = 120
 
 
-class ApiTimeoutError(Exception):
-    pass
 
-
-def _timeout_handler(signum, frame):
-    raise ApiTimeoutError("API call timed out")
 
 warnings.filterwarnings("ignore", message="Unverified HTTPS request")
 
@@ -120,6 +116,20 @@ def call_claude(client, prompt, reasoning=False):
     return ""
 
 
+def call_local_gemma(client, prompt, reasoning=False):
+    model = os.environ.get("LOCAL_GEMMA_MODEL", "google/gemma-4-e4b")
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt}
+        ],
+        temperature=0.0,
+        max_tokens=500,
+    )
+    return response.choices[0].message.content
+
+
 def load_urls(eval_dir):
     urls = []
     for fname, label in [("eval_blacklist.txt", "phishing"), ("eval_whitelist.txt", "legitimate")]:
@@ -142,6 +152,12 @@ def run_evaluation(model_name, urls, reasoning=False, html_dir=None, output_path
     elif model_name.startswith("claude"):
         client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
         call_fn = lambda p: call_claude(client, p, reasoning)
+    elif model_name == "local-gemma":
+        client = OpenAI(
+            base_url=os.environ.get("LMSTUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
+            api_key="lm-studio"
+        )
+        call_fn = lambda p: call_local_gemma(client, p, reasoning)
     else:
         print(f"Unknown model: {model_name}")
         sys.exit(1)
@@ -177,33 +193,30 @@ def run_evaluation(model_name, urls, reasoning=False, html_dir=None, output_path
             if html_path.exists():
                 with open(html_path, encoding="utf-8") as f:
                     html_text = html_content(f.read())
-        else:
+        
+        if html_text is None:
             html_text = fetch_html(full_url)
 
         prompt = build_prompt(full_url, html_text)
-
+        
         start = time.time()
         try:
-            old_handler = signal.signal(signal.SIGALRM, _timeout_handler)
-            signal.alarm(API_TIMEOUT)
-            response = call_fn(prompt)
-            signal.alarm(0)
-            signal.signal(signal.SIGALRM, old_handler)
-        except ApiTimeoutError:
-            signal.alarm(0)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+                future = executor.submit(call_fn, prompt)
+                response = future.result(timeout=API_TIMEOUT)
+        except concurrent.futures.TimeoutError:
             response = json.dumps({"error": "API call timed out after 120s"})
         except Exception as e:
-            signal.alarm(0)
             response = json.dumps({"error": str(e)})
         elapsed = time.time() - start
-
+        
         result = {
             "url": full_url,
             "response": response,
             "time_taken": round(elapsed, 3),
             "label": label,
         }
-
+        
         if out_f:
             out_f.write(json.dumps(result) + "\n")
             out_f.flush()
@@ -215,7 +228,7 @@ def run_evaluation(model_name, urls, reasoning=False, html_dir=None, output_path
 
 def main():
     parser = argparse.ArgumentParser(description="Run LLM inference for phishing detection")
-    parser.add_argument("--model", required=True, choices=["gpt5", "gemini", "claude"], help="Model to use")
+    parser.add_argument("--model", required=True, choices=["gpt5", "gemini", "claude", "local-gemma"], help="Model to use")
     parser.add_argument("--reasoning", action="store_true", help="Enable reasoning/thinking mode")
     parser.add_argument("--eval-dir", default=None, help="Directory with eval_blacklist.txt and eval_whitelist.txt")
     parser.add_argument("--html-dir", default=None, help="Directory with pre-crawled HTML files (if omitted, fetches live)")

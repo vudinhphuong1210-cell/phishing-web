@@ -1,0 +1,39 @@
+[
+  {
+    "id": "brand_vietcombank",
+    "official_name_vi": "Ngân hàng TMCP Ngoại thương Việt Nam",
+    "official_name_en": "Joint Stock Commercial Bank for Foreign Trade of Vietnam",
+    "verified_root_domains": ["vietcombank.com.vn"],
+    "industry_sector": "banking",
+    "typosquatting_variants": [
+      "vietcombank-secure.com",
+      "vietc0mbank.com",
+      "vietcombank-login.net",
+      "vietcombank.com.vn.verify-account.com"
+    ]
+  },
+  {
+    "id": "brand_momo",
+    "official_name_vi": "Ví điện tử MoMo",
+    "official_name_en": "MoMo E-Wallet",
+    "verified_root_domains": ["momo.vn"],
+    "industry_sector": "e-wallet",
+    "typosquatting_variants": [
+      "momo-verify.com",
+      "momo-gift.vn",
+      "xacminh-momo.com"
+    ]
+  },
+  {
+    "id": "brand_shopee",
+    "official_name_vi": "Shopee Việt Nam",
+    "official_name_en": "Shopee Vietnam",
+    "verified_root_domains": ["shopee.vn"],
+    "industry_sector": "e-commerce",
+    "typosquatting_variants": [
+      "shopee-vn.com",
+      "shopeevietnam.net",
+      "shopee-lucky.com"
+    ]
+  }
+]

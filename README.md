@@ -28,7 +28,14 @@ Evaluation scripts and results for the paper: *"Leveraging Large Language Models
 ```
 
 ## Quick Start
+Với mô hình Local Gemma (thông qua LM Studio):
 
+python scripts/run_inference.py --model local-gemma --output data/results/gemma_run0.jsonl
+Với các mô hình Cloud (yêu cầu API Key trong .env):
+
+python scripts/run_inference.py --model gpt5 --output data/results/gpt5_run0.jsonl
+python scripts/run_inference.py --model gemini --output data/results/gemini_run0.jsonl
+python scripts/run_inference.py --model claude --output data/results/claude_run0.jsonl
 ```bash
 pip install -r requirements.txt
 
@@ -61,3 +68,8 @@ Each result file contains one JSON object per line:
 ## License
 
 MIT
+// KG
+python scripts/run_inference_kg.py --model gemini --output data/results/kg_enhanced/gemini_kg_run0.jsonl
+
+python scripts/run_inference_kg.py --model gpt5 --output data/results/kg_enhanced/gpt5_kg_run0.jsonl
+python scripts/run_inference_kg.py --model claude --output data/results/kg_enhanced/claude_kg_run0.jsonl

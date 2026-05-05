@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pattern_fake_bank_login_001",
+    "social_engineering_phrases": [
+      "Tài khoản của bạn đã bị tạm khóa. Vui lòng xác minh ngay.",
+      "Phát hiện đăng nhập bất thường. Cập nhật thông tin bảo mật.",
+      "Xác nhận danh tính để mở khóa tài khoản.",
+      "Quý khách vừa nhận được một món quà từ Vietcombank",
+      "Vui lòng nhấn vào link để cập nhật thông tin định danh"
+    ],
+    "suspicious_url_structures": [
+      "{brand}-secure.com",
+      "{brand}-verify.net",
+      "secure-{brand}.com",
+      "{brand}-vn.com"
+    ],
+    "target_brands": ["brand_vietcombank", "brand_bidv", "brand_techcombank", "brand_mbbank"]
+  },
+  {
+    "id": "pattern_ecommerce_scam_001",
+    "social_engineering_phrases": [
+      "Chúc mừng bạn đã trúng thưởng iPhone 15 Pro Max",
+      "Đơn hàng của bạn đang gặp sự cố, vui lòng thanh toán lại",
+      "Vòng quay may mắn Shopee nhận quà khủng",
+      "Bạn là người may mắn nhận được voucher 5 triệu đồng"
+    ],
+    "suspicious_url_structures": [
+      "{brand}-lucky.com",
+      "{brand}-gift.vn",
+      "shopee-vn.net"
+    ],
+    "target_brands": ["brand_shopee", "brand_tiki", "brand_lazada"]
+  }
+]
